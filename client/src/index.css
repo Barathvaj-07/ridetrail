@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@import "leaflet.markercluster/dist/MarkerCluster.Default.css";
+
+/* Enable class-based dark mode (.dark on <html>) for Tailwind v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-display: 'Outfit', 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Smooth 30-minute dusk/dawn transition helper for Auto theme */
+.theme-twilight-transition,
+.theme-twilight-transition * {
+  transition:
+    background-color 1800ms ease,
+    border-color 1800ms ease,
+    color 1200ms ease !important;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(249, 115, 22, 0.6);
+}
+
+/* Leaflet map overrides for dark & light themes */
+.leaflet-container {
+  font-family: var(--font-sans);
+  z-index: 1;
+}
+
+/* Free, API-key-free dark map tiles on standard OpenStreetMap without CARTO watermarks */
+.dark .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(94%) contrast(90%);
+}
+
+.dark .leaflet-popup-content-wrapper,
+.dark .leaflet-popup-tip {
+  background-color: #0f172a;
+  color: #f1f5f9;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark .leaflet-control-attribution {
+  background: rgba(15, 23, 42, 0.75) !important;
+  color: #94a3b8 !important;
+}
+.dark .leaflet-control-attribution a {
+  color: #fb923c !important;
+}
+
+.marker-cluster-small,
+.marker-cluster-medium,
+.marker-cluster-large {
+  background-color: rgba(249, 115, 22, 0.25) !important;
+}
+.marker-cluster-small div,
+.marker-cluster-medium div,
+.marker-cluster-large div {
+  background-color: #f97316 !important;
+  color: #ffffff !important;
+  font-weight: 800;
+}
+
+@keyframes ridePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.4;
+  }
+}
+.ride-pulse {
+  animation: ridePulse 2s ease-in-out infinite;
+}
+
+/* Ensure fullscreen map escapes sticky column stacking contexts and renders above Navbar */
+.sticky-map-col:has(.ridetrail-map-fullscreen) {
+  position: static !important;
+  z-index: 9999 !important;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}

@@ -1,0 +1,17 @@
+{
+  "name": "ridetrail",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RideTrail — Time-aware sightseeing planner, nearby biker essentials, and scenic route companion for motorcycle riders.",
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c yellow,cyan \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "dev:client": "npm run dev --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "build": "npm run build --prefix client",
+    "start": "npm start --prefix server",
+    "seed": "npm run seed --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
